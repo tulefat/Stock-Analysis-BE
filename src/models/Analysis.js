@@ -10,7 +10,7 @@ const AnalysisSchema = new mongoose.Schema(
 
     fairValue10Cap:{type: Number,required: true,},
 
-    currentPrice: {type: Number,required: true,},
+    analysisPrice: {type: Number,required: true,},
 
     percentDifferent: {type: Number,required: true,},
 
