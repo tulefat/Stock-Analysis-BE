@@ -20,17 +20,17 @@ const AuthRouter = require('./src/routes/auth.routes')
 const TeamRouter = require('./src/routes/watchlists.routes')
 
 // --------------- Use the routes ---------------
-app.use('/auth', AuthRoute)
-app.use("/stock", stockRoute)
-app.use("/analysis", analysisRoute)
-app.use('/watchlist', watchlistRoute)
+app.use('/auth', AuthRouter)
+// app.use("/stock", stockRouter)
+// app.use("/analysis", analysisRoute)
+// app.use('/watchlist', watchlistRoute)
 
 
 // ----- DB Connection ----
 const port = process.env.PORT ? process.env.PORT : 3000
 
 app.use("/", (req, res) => {
-  res.send("connected")
+  res.send("connected to Stock-Analysis")
 })
 
 // ----------- Start the BE server ----------------
