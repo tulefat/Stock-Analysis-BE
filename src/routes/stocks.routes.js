@@ -21,4 +21,26 @@ router.get("/",
   stockCtrl.stock_list_get
 )
 
+router.get(
+  "/:symbol/cashflow",
+  middleware.stripToken,
+  middleware.verifyToken,
+  stockCtrl.stock_cashFlow_get
+)
+
+router.get(
+  "/:symbol/sharesOutstanding",
+  middleware.stripToken,
+  middleware.verifyToken,
+  stockCtrl.stock_sharesOutstanding_get
+)
+
+router.get(
+  "/:symbol/shares-float",
+  middleware.stripToken,
+  middleware.verifyToken,
+  stockCtrl.stock_currentPrice_get
+)
+
 module.exports = router
+

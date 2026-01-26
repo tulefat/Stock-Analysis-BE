@@ -14,16 +14,16 @@ app.use(express.json())
 app.use(express.urlencoded({ extended: false }))
 
 // --------------- Required Routes ------------------
-const projectRoute = require("./src/routes/analysis.routes")
-const taskRoute = require("./src/routes/stocks.routes")
+const analysisRouter = require("./src/routes/analysis.routes")
+const stockRouter = require("./src/routes/stocks.routes")
 const AuthRouter = require('./src/routes/auth.routes')
-const TeamRouter = require('./src/routes/watchlists.routes')
+const watchlistRouter = require('./src/routes/watchlists.routes')
 
 // --------------- Use the routes ---------------
 app.use('/auth', AuthRouter)
-// app.use("/stock", stockRouter)
-// app.use("/analysis", analysisRoute)
-// app.use('/watchlist', watchlistRoute)
+app.use("/stocks", stockRouter)
+// app.use("/analysis", analysisRouter)
+// app.use('/watchlist', watchlistRouter)
 
 
 // ----- DB Connection ----
