@@ -6,10 +6,6 @@ const axios = require("axios")
 
 const FMP_APIKEY = process.env.FMP_APIKEY
 
-exports.stock_index_get = async (req, res) => {
-  const stocks = await axios.get (`https://financialmodelingprep.com/stable/search-name?query=${req.query.q}&apikey=${FMP_APIKEY}`)
-  res.status(200).send(stocks)
-}
 
 exports.stock_index_get = async (req, res) => {
   const stocks = await axios.get ("https://financialmodelingprep.com/stable/search-name",
