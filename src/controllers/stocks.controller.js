@@ -35,26 +35,39 @@ exports.stock_list_get = async (req, res) => {
 
 
 exports.stock_cashFlow_get = async (req, res) => {
+  const symbol = (req.body.symbol || "").toUpperCase()
   const stocks = await axios.get ("https://financialmodelingprep.com/stable/cash-flow-statement",
     {params:{symbol,
       apikey:FMP_APIKEY}
     })
+        await Stock.findOneAndUpdate({symbol},{
+          operatingCashFlow: stocks.data[0].operatingCashFlow,
+          capitalExpenditure: stocks.data[0].capitalExpenditure,
+        })
   res.status(200).json(stocks.data)
 }
 
 
 exports.stock_sharesOutstanding_get = async (req, res) => {
+  const symbol = (req.body.symbol || "").toUpperCase()
   const stocks = await axios.get ("https://financialmodelingprep.com/stable/shares-float",
     {params:{symbol,
       apikey:FMP_APIKEY}
     })
+await Stock.findOneAndUpdate({symbol},{
+          outstandingShares: stocks.data[0].outstandingShares,
+        })
   res.status(200).json(stocks.data)
 }
 
 exports.stock_currentPrice_get = async (req, res) => {
+  const symbol = (req.body.symbol || "").toUpperCase()
   const stocks = await axios.get ("https://financialmodelingprep.com/stable/profile",
     {params:{symbol,
       apikey:FMP_APIKEY}
     })
+    await Stock.findOneAndUpdate({symbol},{
+          price: stocks.data[0].price,
+        })
   res.status(200).json(stocks.data)
 }

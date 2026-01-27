@@ -4,10 +4,10 @@ const stockSchema = new mongoose.Schema(
     symbol: { type: String, unique: true },
     name: String,
     exchange: String,
-    currentPrice: Number,
+    price: Number,
     operatingCashFlow: Number,
     capitalExpenditure: Number,
-    sharesOutstanding: Number,
+    outstandingShares: Number,
   },
   { timestamps: true }
 )
