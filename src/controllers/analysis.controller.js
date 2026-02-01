@@ -39,4 +39,32 @@ exports.analysis_list_get = async (req, res) => {
   res.status(200).send(analysis)
 }
 
+exports.analysis_update_put = async(req,res) => {
+  const userId = req.body.userId
+  const analysisId = req.params.analysisId
+ let capexFactor = req.body.capexFactor
+  if (capexFactor == null) capexFactor = 0.5
+  capexFactor = Number(capexFactor)
 
+  const analysis = await Analysis.findById(analysisId)
+  const stock = await Stock.findById(analysis.stockId)
+
+  const ownerEarnings = Number(stock.operatingCashFlow) - capexFactor * Math.abs(Number(stock.capitalExpenditure))
+
+  const fairValue10Cap = (ownerEarnings/Number(stock.outstandingShares)) * 10
+
+  const percentDifferent = ((fairValue10Cap - Number(stock.price))/Number(stock.price)) * 100
+
+  let status = "fair"
+  if (percentDifferent > 10) status = "undervalued"
+  if (percentDifferent < -10) status = "overvalued"
+
+   analysis.capexFactor=capexFactor
+   analysis.fairValue10Cap=fairValue10Cap
+   analysis.analysisPrice=analysisPrice
+   analysis.percentDifferent=percentDifferent
+   analysis.status=status
+
+  await analysis.save()
+ res.status(200).send(analysis)
+}
