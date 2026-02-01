@@ -61,7 +61,7 @@ exports.analysis_update_put = async(req,res) => {
 
    analysis.capexFactor=capexFactor
    analysis.fairValue10Cap=fairValue10Cap
-   analysis.analysisPrice=analysisPrice
+   analysis.analysisPrice= Number(stock.price)
    analysis.percentDifferent=percentDifferent
    analysis.status=status
 
