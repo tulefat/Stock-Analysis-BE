@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const AnalysisSchema = new mongoose.Schema(
+const analysisSchema = new mongoose.Schema(
   {
     userId:{type: mongoose.Schema.Types.ObjectId,ref: "User",required: true,},
 
@@ -17,6 +17,7 @@ const AnalysisSchema = new mongoose.Schema(
     status: {type: String,enum: ["undervalued", "fair", "overvalued"],
     required: true,},},
   { timestamps: true }
-);
+)
 
-export default mongoose.model("Analysis", AnalysisSchema);
+const Analysis = mongoose.model("analysis",analysisSchema)
+module.exports = Analysis
