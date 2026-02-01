@@ -22,8 +22,8 @@ const watchlistRouter = require('./src/routes/watchlists.routes')
 // --------------- Use the routes ---------------
 app.use('/auth', AuthRouter)
 app.use("/stocks", stockRouter)
-// app.use("/analysis", analysisRouter)
-// app.use('/watchlist', watchlistRouter)
+app.use("/analysis", analysisRouter)
+app.use('/watchlist', watchlistRouter)
 
 
 // ----- DB Connection ----
