@@ -2,7 +2,7 @@ const Stock = require("../models/Stock")
 const Analysis = require("../models/Analysis")
 
 exports.analysis_create_post = async (req,res) => {
-  const userId= req.body.userId
+  const userId= req.user.id
   const stockId = req.body.stockId
   let capexFactor = req.body.capexFactor
   if (capexFactor == null) capexFactor = 0.5

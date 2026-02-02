@@ -43,7 +43,9 @@ exports.stock_cashFlow_get = async (req, res) => {
         await Stock.findOneAndUpdate({symbol},{
           operatingCashFlow: stocks.data[0].operatingCashFlow,
           capitalExpenditure: stocks.data[0].capitalExpenditure,
-        })
+        },
+       { upsert: true }
+      )
   res.status(200).json(stocks.data)
 }
 
@@ -56,7 +58,8 @@ exports.stock_sharesOutstanding_get = async (req, res) => {
     })
 await Stock.findOneAndUpdate({symbol},{
           outstandingShares: stocks.data[0].outstandingShares,
-        })
+        },
+       { upsert: true })
   res.status(200).json(stocks.data)
 }
 
@@ -68,6 +71,7 @@ exports.stock_currentPrice_get = async (req, res) => {
     })
     await Stock.findOneAndUpdate({symbol},{
           price: stocks.data[0].price,
-        })
+        },
+       { upsert: true })
   res.status(200).json(stocks.data)
 }
