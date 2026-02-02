@@ -34,7 +34,7 @@ exports.analysis_create_post = async (req,res) => {
   }
 
 exports.analysis_list_get = async (req, res) => {
-  const userId = req.params.userId
+  const userId = req.user.id
   const analysis = await Analysis.find({userId})
   res.status(200).send(analysis)
 }

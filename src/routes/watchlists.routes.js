@@ -3,25 +3,25 @@ const router = require("express").Router()
 const watchlistCtrl = require("../controllers/watchlists.controller")
 const middleware = require('../middleware/auth.middleware')
 
-router.post("/watchlist",
+router.post("/",
   middleware.stripToken,
   middleware.verifyToken,
   watchlistCtrl.watchlist_create_post
 )
 
-router.get("/watchlist",
+router.get("/",
   middleware.stripToken,
   middleware.verifyToken,
   watchlistCtrl.watchlist_list_get
 )
 
-router.put("/watchlist/:id",
+router.put("/:id",
   middleware.stripToken,
   middleware.verifyToken,
   watchlistCtrl.watchlist_update_put
 )
 
-router.delete("/watchlist/:id",
+router.delete("/:id",
   middleware.stripToken,
   middleware.verifyToken,
   watchlistCtrl.watchlist_delete_delete

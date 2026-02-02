@@ -14,7 +14,7 @@ res.status(200).send(watchlist)
 
 exports.watchlist_list_get = async (req,res)=>
    {
-const userId = req.query.userId
+const userId = req.user.id
 const list = await Watchlist.find({userId})
 res.status(200).send(list)
 }

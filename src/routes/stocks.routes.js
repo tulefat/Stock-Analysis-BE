@@ -36,7 +36,7 @@ router.get(
 )
 
 router.get(
-  "/:symbol/shares-float",
+  "/:symbol/price",
   middleware.stripToken,
   middleware.verifyToken,
   stockCtrl.stock_currentPrice_get
