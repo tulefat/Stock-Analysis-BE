@@ -71,6 +71,12 @@ exports.stock_currentPrice_get = async (req, res) => {
     })
     await Stock.findOneAndUpdate({symbol},{
           price: stocks.data[0].price,
+
+          website: stocks.data[0].website,
+          description: stocks.data[0].description,
+          sector: stocks.data[0].sector,
+          image: stocks.data[0].image,
+          
         },
        { upsert: true })
   res.status(200).json(stocks.data)
