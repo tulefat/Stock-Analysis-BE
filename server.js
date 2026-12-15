@@ -33,6 +33,13 @@ app.use("/", (req, res) => {
   res.send("connected to Stock-Analysis")
 })
 
+// ----- Catch any error a route didn't handle and answer with JSON instead of crashing ----
+app.use((err, req, res, next) => {
+  console.log(err)
+  if (res.headersSent) return next(err)
+  res.status(500).send({ status: "Error", msg: "Something went wrong on the server" })
+})
+
 // ----------- Start the BE server ----------------
 app.listen(port, () => {
   console.log(`App is listening in port ${port}`)
